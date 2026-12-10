@@ -25,7 +25,7 @@
 | Параметр | Значение |
 |---|---|
 | Host | `127.0.0.1` |
-| Port | `5432` |
+| Port | `55432` |
 | Database | `viper` |
 | User | `viper` |
 | Password | Значение `VIPER_DB_PASSWORD` из `.env` |

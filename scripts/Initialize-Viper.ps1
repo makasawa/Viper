@@ -33,7 +33,7 @@ try {
     try {
         docker compose up -d --build --wait
         if ($LASTEXITCODE -ne 0) {
-            throw 'PostgreSQL не запустился. Проверьте Docker Desktop и порт 5432.'
+            throw 'PostgreSQL не запустился. Проверьте Docker Desktop и порт 55432.'
         }
     }
     finally {
@@ -42,7 +42,7 @@ try {
 
     $connection = [System.Data.Common.DbConnectionStringBuilder]::new()
     $connection['Host'] = '127.0.0.1'
-    $connection['Port'] = '5432'
+    $connection['Port'] = '55432'
     $connection['Database'] = 'viper'
     $connection['Username'] = 'viper'
     $connection['Password'] = $dbPassword
