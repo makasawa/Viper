@@ -1,6 +1,19 @@
-@Viper.Api_HostAddress = http://localhost:5056
+@base = http://localhost:5056/api
 
-GET {{Viper.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{base}}/products
 
 ###
+
+GET {{base}}/products?search=кружка&minPrice=500&maxPrice=1200
+
+###
+
+GET {{base}}/categories
+
+###
+
+GET {{base}}/pickup-points
+
+###
+
+GET {{base}}/products/1/reviews
