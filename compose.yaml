@@ -1,0 +1,18 @@
+services:
+  postgres:
+    build: ./database
+    environment:
+      POSTGRES_DB: viper
+      POSTGRES_USER: viper
+      POSTGRES_PASSWORD: ${VIPER_DB_PASSWORD:?Set VIPER_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - viper-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U viper -d viper"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  viper-data:
