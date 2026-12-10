@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: viper
+      POSTGRES_USER: viper
+      POSTGRES_PASSWORD: ${VIPER_DB_PASSWORD:?Set VIPER_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - viper-data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U viper -d viper"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  viper-data:
